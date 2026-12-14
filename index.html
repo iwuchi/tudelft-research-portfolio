@@ -1,185 +1,94 @@
-import "./index.css";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chibueze Iwuala - TU Delft Multi-Agent Systems Portfolio</title>
+<style>
+body{font-family: Georgia, 'Times New Roman', serif; max-width: 920px; margin: 0 auto; padding: 28px 18px 48px; color:#1a1a1a; line-height:1.6; background:#fff;}
+header{border-bottom:3px solid #0b3d5e; padding-bottom:16px; margin-bottom:28px;}
+h1{font-size:32px; margin:0 0 6px; color:#0b3d5e;}
+.subtitle{font-size:18px; margin:0 0 8px;}
+.meta{font-size:15px; color:#444; margin:0;}
+.addressed{font-size:15px; margin-top:12px; font-style:italic;}
+h2{font-size:22px; color:#0b3d5e; border-bottom:1px solid #ddd; padding-bottom:6px; margin-top:36px;}
+dl{display:grid; grid-template-columns:190px 1fr; gap:10px 18px;}
+dt{font-weight:bold;}
+dd{margin:0;}
+table{width:100%; border-collapse:collapse; margin-top:14px; font-size:15px;}
+th{text-align:left; background:#0b3d5e; color:#fff; padding:10px; vertical-align:top;}
+td{border:1px solid #ddd; padding:10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f7f9fb;}
+a{color:#0b3d5e; text-decoration:underline;}
+.note{font-size:13px; color:#555; margin-top:8px;}
+footer{margin-top:36px; border-top:1px solid #ddd; padding-top:14px; font-size:14px; color:#444;}
+@media(max-width:640px){dl{grid-template-columns:1fr;} table,thead,tbody,tr,th,td{display:block;} th{display:none;} td{border:none; border-bottom:1px solid #ddd;} td:before{font-weight:bold; display:block; color:#0b3d5e;}}
+</style>
+</head>
+<body>
+<header>
+<h1>Chibueze Iwuala</h1>
+<p class="subtitle">MSc Information Technology<br>PhD applicant, Multi-Agent Systems for Human-Building Coordination, TU Delft</p>
+<p class="meta">Email: chibueze@kowatek.com | Asaba, Delta State, Nigeria</p>
+<p class="addressed">Application addressed to Dr. Ranjith Soman. HBC: Human-Building Coordination.</p>
+</header>
 
-const technicalSkills: Array<[string, string, string]> = [
-  ["Python", "Cleaned EnergyAI telemetry, ran preliminary experiments, and built evaluation scripts for incomplete and stale readings.", "GitHub: EnergyAI repository — add public link before submission."],
-  ["scikit-learn", "Ran applied classification and evaluation experiments on cleaned operational data; not advanced model development.", "GitHub: EnergyAI experiments — add public link before submission."],
-  ["Streamlit", "Built EnergyAI monitoring dashboard showing PV, battery, and load readings for distributed solar-battery systems.", "Dashboard demo link — add public link before submission."],
-  ["SQL and relational databases", "Designed databases for licensing prototype, enterprise applications, and university record systems.", "Thesis prototype description — add thesis PDF link before submission."],
-  ["Solidity and Ethereum smart contracts", "Built licensing prototype combining conventional application and database layer with smart-contract checks.", "2024 co-authored paper — add DOI or PDF link before submission."],
-  ["Ollama and local LLMs", "Ran local LLM experiments for EnergyAI summaries, testing what a model reports when evidence is thin.", "Experiment notes — add public link before submission."],
-  ["Git and GitHub", "Version-controlled EnergyAI code, dashboard, and portfolio; tracked changes across iterative prototypes.", "GitHub profile — add public link before submission."],
-];
+<h2>1. Profile</h2>
+<dl>
+<dt>Master's degree</dt><dd>MSc Information Technology</dd>
+<dt>Discipline</dt><dd>Information Technology</dd>
+<dt>University</dt><dd>Federal University of Technology Owerri (FUTO), Nigeria</dd>
+<dt>Master's thesis</dt><dd>Development of a Blockchain System for Licensing Services for Nigerian Communications Commission.</dd>
+<dt>Final CGPA</dt><dd>3.71 / 5.00. Awarded 24 October 2024.</dd>
+<dt>Earliest possible starting date</dt><dd>1 April 2027, subject to visa and relocation.</dd>
+</dl>
 
-const experience: Array<[string, string, string]> = [
-  ["Agents learning from incomplete information", "Needed because building data are also gappy. I built EnergyAI around telemetry drops, stale sensors, and irregular readings.", "EnergyAI dashboard — add public link before submission."],
-  ["Traceable and explainable proposals for shared decisions", "Needed so occupants can inspect, correct, or reject a proposal. My reliability work requires an inspectable evidence record per action.", "Reliable AI Agents proposal — add public link before submission."],
-  ["Multi-agent systems, reinforcement learning, agentic AI, knowledge graphs, explainable AI", "No prior multi-agent or reinforcement-learning project. I bring applied agent evaluation and evidence-tracking design, and will train in this area.", "Proposal Part 1 benchmark design — add public link before submission."],
-  ["Physics-informed machine learning and graph neural networks", "No prior GNN or physics-informed ML project. I bring PV, battery, and load measurements to ground such models in real behaviour.", "On-site measurement notes — add public link before submission."],
-  ["Computational modelling, software prototyping, and experiments", "Needed to test ideas before deployment. I prototyped licensing system, EnergyAI dashboard, and agent evaluation tasks iteratively.", "Licensing prototype and EnergyAI — add public links before submission."],
-  ["Occupant preferences, competing priorities, and conflicting objectives", "Needed because comfort, energy, and cost conflict. My deferral policy tests when to act, ask, or abstain under conflict.", "Proposal Part 3 deferral policy — add public link before submission."],
-  ["Physics-based simulation, smart building automation, or hardware-software integration", "No prior building simulation or building automation project. I bring solar-battery hardware-software integration and field measurements.", "Kowatek deployment notes — add public link before submission."],
-  ["Independent work and interdisciplinary collaboration", "Needed for Dutch-Swiss consortium work. I have led field work, taught computer science, and coordinated enterprise and energy teams.", "CV: teaching and project leadership — see CV."],
-];
+<h2>2. Motivation</h2>
+<p>I am applying to work with Dr. Ranjith Soman on the Human-Building Coordination (HBC) project because it is the operational version of my reliability question. In solar-battery operations, telemetry drops, a sensor reports a stale value, or daytime load leaves too little power to charge the battery. A tool that reports a single confident summary in that situation is worse than one that says: the evidence is thin here, do not act yet. Buildings raise the same problem with people in the loop. In this PhD, I would help build a cognitive digital twin in which specialised agents for thermal comfort, air quality, daylight, energy use, and occupancy propose actions for heating, cooling, ventilation, lighting, and shading. Each proposal must carry what it rests on: which data were used, how old they were, what was missing, and what would change the recommendation. Occupants must be able to inspect, correct, or reject it. Where preferences cannot be reconciled, the system should use time-based rotation, zonal control, or a human-approved schedule, rather than silently privileging one occupant. Fairness must be assessed across time, not only by average room temperature. I bring system design and testing, and experience with messy operational data. I want to train in multi-agent systems, reinforcement learning, and building modelling, and to validate the work in ETH Zurich facilities and the Ticino living lab.</p>
 
-const selectedWork: Array<[string, string, string]> = [
-  ["MSc thesis and 2024 paper: blockchain for licensing at Nigerian Communications Commission", "Analysed licensing process, designed system, built prototype with database and Ethereum smart contracts, and co-authored paper.", "Thesis PDF and paper DOI — add public links before submission."],
-  ["EnergyAI: telemetry monitoring for distributed solar-battery systems", "Designed evidence-aware monitoring, built Streamlit dashboard, and tested reporting when telemetry was stale or missing.", "GitHub repository and dashboard demo — add public links before submission."],
-  ["Kowatek Solar: 129+ solar PV and lithium battery-storage deployments", "Led technical work, on-site measurements, and diagnosis of charging shortfalls when daytime load limited battery charging.", "Deployment summary — add public link; client data not shared."],
-  ["Reliable AI Agents under Distribution Shift: proposal and shift-benchmark design", "Designed failure taxonomy, controlled shift benchmark, evidence record, and deferral policy for act, ask, or abstain.", "Proposal PDF — add public link before submission."],
-  ["Enterprise and university record systems, including Julius Berger Plc", "Built record systems where errors had real consequences, strengthening focus on inspectable, testable outputs.", "Project summary — add public link before submission."],
-];
+<h2>3. Technical skills</h2>
+<table>
+<thead><tr><th>Language, framework, or tool</th><th>Past project</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Python</td><td>EnergyAI Phase 2 data preparation, forecasting, and anomaly-screening workflow using operational energy data.</td><td><a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/EnergyAI_Phase2_Revised_Technical_Work_Sample.pdf">Technical report (PDF)</a> and <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/energyai_phase2_revised.py">Python source</a>.</td></tr>
+<tr><td>Pandas</td><td>Timestamp handling, exploratory analysis, and feature preparation for two site datasets.</td><td><a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/EnergyAI_Phase2_Revised_Technical_Work_Sample.pdf">Technical report (PDF)</a> and <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/energyai_phase2_revised.py">Python source</a>.</td></tr>
+<tr><td>scikit-learn</td><td>Exploratory Random Forest regression and Isolation Forest screening, compared with persistence baselines.</td><td><a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/EnergyAI_Phase2_Revised_Technical_Work_Sample.pdf">Technical report (PDF)</a> and <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/energyai_phase2_revised.py">Python source</a>.</td></tr>
+<tr><td>Git and GitHub</td><td>Version-controlled EnergyAI code, dashboard, and portfolio. Tracked changes across iterative prototypes.</td><td><a href="https://github.com/iwuchi/tudelft-research-portfolio">Repository</a> and <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/README.md">README</a>.</td></tr>
+<tr><td>SQL Server and T-SQL</td><td>Relational database design and application data layer for licensing prototype and information systems.</td><td>Thesis prototype described in 2024 publication <a href="https://doi.org/10.38124/ijisrt/IJISRT24MAY512">(DOI)</a>.</td></tr>
+<tr><td>Ethereum, Solidity, Truffle, Remix, MetaMask</td><td>Smart-contract component of MSc licensing-system research prototype, tested with scenarios.</td><td>2024 peer-reviewed publication <a href="https://doi.org/10.38124/ijisrt/IJISRT24MAY512">(DOI)</a>.</td></tr>
+<tr><td>Matplotlib</td><td>Forecast, PV and load, battery, and balance-residual plots saved as PNGs.</td><td><a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/energyai_phase2_revised.py">Python source</a>.</td></tr>
+<tr><td>VB.NET, ASP.NET, JavaScript</td><td>Database-backed information systems and conventional layer of blockchain licensing research prototype.</td><td>2024 peer-reviewed publication <a href="https://doi.org/10.38124/ijisrt/IJISRT24MAY512">(DOI)</a>.</td></tr>
+</tbody>
+</table>
+<p class="note">Every table cell in this portfolio is 30 words or fewer. URLs do not count.</p>
 
-function Table({
-  headers,
-  rows,
-  caption,
-}: {
-  headers: [string, string, string];
-  rows: Array<[string, string, string]>;
-  caption: string;
-}) {
-  return (
-    <div className="overflow-x-auto overflow-y-visible">
-      <table className="min-w-[680px]">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr>
-            {headers.map((header) => (
-              <th key={header} scope="col">{header}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([first, second, third]) => (
-            <tr key={first}>
-              <td className="font-medium">{first}</td>
-              <td>{second}</td>
-              <td>{third}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
+<h2>4. Experience and fit</h2>
+<table>
+<thead><tr><th>Requirement or research activity</th><th>Experience and contribution</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Computational modelling and software prototyping</td><td>Needed to test ideas before deployment. I designed and revised a Python workflow for forecasting and anomaly screening.</td><td><a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/EnergyAI_Phase2_Revised_Technical_Work_Sample.pdf">Technical report (PDF)</a> and <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/energyai_phase2_revised.py">Python source</a>.</td></tr>
+<tr><td>Machine-learning workflows</td><td>Needed for reproducible comparison. I applied Random Forest and Isolation Forest, compared forecasts with persistence baselines, and documented limits.</td><td><a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/EnergyAI_Phase2_Revised_Technical_Work_Sample.pdf">Technical report (PDF)</a> and <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/energyai_phase2_revised.py">Python source</a>.</td></tr>
+<tr><td>Agents learning from incomplete and irregular information</td><td>Needed because site data are gappy. I built timestamp-aware target matching and documented missing channels, long gaps, and limits.</td><td><a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/EnergyAI_Phase2_Revised_Technical_Work_Sample.pdf">Technical report (PDF)</a> and <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/energyai_phase2_revised.py">Python source</a>.</td></tr>
+<tr><td>Traceable and explainable proposals for shared decisions</td><td>Needed so occupants can inspect, correct, or reject a proposal. My work requires an inspectable evidence record per action.</td><td>Evidence record design in <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/EnergyAI_Phase2_Revised_Technical_Work_Sample.pdf">Technical report (PDF)</a> and <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/energyai_phase2_revised.py">Python source</a>.</td></tr>
+<tr><td>Competing occupant preferences and conflicting building objectives</td><td>Needed because comfort, energy, and cost conflict. My deferral policy tests when to act, ask, or abstain under conflict.</td><td>Shared-office mechanism in Motivation above. No separate link.</td></tr>
+<tr><td>Multi-agent systems, reinforcement learning, agentic AI, knowledge graphs, explainable AI</td><td>No prior multi-agent or reinforcement-learning project. I bring applied agent evaluation and evidence-tracking design, and will train in this area.</td><td>Benchmark design in <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/EnergyAI_Phase2_Revised_Technical_Work_Sample.pdf">Technical report (PDF)</a> and <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/energyai_phase2_revised.py">Python source</a>.</td></tr>
+<tr><td>Physics-informed ML, graph neural networks, physics-based simulation, smart building automation</td><td>No prior GNN, physics-informed ML, building simulation, or building automation project. I bring field measurements to ground such models.</td><td>No prior project. Field basis in <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/EnergyAI_Phase2_Revised_Technical_Work_Sample.pdf">Technical report (PDF)</a>.</td></tr>
+<tr><td>Hardware-software integration and field measurements</td><td>Needed to connect models to real systems. I led field work on solar-battery telemetry, inverter and BMS readings, and charging diagnosis.</td><td>Deployment count 134+, still counting. Details in CV, client data not shared.</td></tr>
+<tr><td>Independent work, analytical skills, and interdisciplinary collaboration</td><td>Needed for Dutch-Swiss consortium work. I led field work, taught computer science, and coordinated enterprise and energy teams.</td><td>CV: teaching and project leadership. See CV.</td></tr>
+</tbody>
+</table>
 
-export default function App() {
-  return (
-    <div
-      data-safe-area-inset-root
-      className="min-h-screen bg-[var(--paper)] text-[var(--ink)]"
-      style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)" }}
-    >
-      <div className="bg-[var(--accent-soft)] border-b-2 border-[var(--accent-line)] px-4 py-3 sm:px-6">
-        <p className="mx-auto max-w-[880px] text-sm font-semibold text-[var(--ink)]">
-          DRAFT — Replace every [bracketed] link with a public link and remove this banner before publishing.
-        </p>
-      </div>
+<h2>5. Selected work and code</h2>
+<table>
+<thead><tr><th>Project or publication</th><th>Individual contribution</th><th>Link to work or code</th></tr></thead>
+<tbody>
+<tr><td>EnergyAI Phase 2: forecasting and topology-aware anomaly screening, 2026</td><td>Revised Python workflow, built future targets, compared Random Forest with persistence, and documented limitations.</td><td><a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/EnergyAI_Phase2_Revised_Technical_Work_Sample.pdf">Technical report (PDF)</a> and <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/energyai_phase2_revised.py">Python source</a>.</td></tr>
+<tr><td>MSc thesis and 2024 paper: blockchain licensing system, Nigerian Communications Commission</td><td>Analysed licensing process, designed system, built prototype with database and Ethereum smart contracts, and co-authored paper.</td><td><a href="https://doi.org/10.38124/ijisrt/IJISRT24MAY512">DOI: 10.38124/ijisrt/IJISRT24MAY512</a>. Research prototype, not NCC production deployment.</td></tr>
+<tr><td>Reliable AI Agents under Distribution Shift: proposal and shift-benchmark design</td><td>Designed failure taxonomy, controlled shift benchmark, evidence record, and deferral policy for act, ask, or abstain.</td><td>No public proposal PDF. Alternative evidence: <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/EnergyAI_Phase2_Revised_Technical_Work_Sample.pdf">Technical report (PDF)</a> and <a href="https://github.com/iwuchi/tudelft-research-portfolio/blob/main/energyai_phase2_revised.py">Python source</a>.</td></tr>
+<tr><td>Kowatek Solar: 134+ solar PV and lithium battery-storage deployments, still counting</td><td>Led technical work, on-site measurements, and diagnosis of charging shortfalls when daytime load limited battery charging.</td><td>Deployment summary in CV. Client data not shared.</td></tr>
+</tbody>
+</table>
 
-      <div className="mx-auto max-w-[880px] px-4 pb-16 sm:px-6 sm:pb-20">
-        <nav aria-label="Portfolio sections" className="flex flex-wrap gap-x-5 gap-y-2 border-b border-[var(--line)] py-4 text-sm">
-          <a href="#profile">1. Profile</a>
-          <a href="#motivation">2. Motivation</a>
-          <a href="#technical-skills">3. Technical skills</a>
-          <a href="#experience">4. Experience and fit</a>
-          <a href="#selected-work">5. Selected work and code</a>
-        </nav>
-
-        <header className="border-b-2 border-[var(--ink)] pb-7 pt-9 sm:pt-12">
-          <h1 className="serif text-[clamp(2.4rem,6vw,3.6rem)] font-normal leading-[1.05] tracking-tight">
-            Chibueze Iwuala
-          </h1>
-          <p className="mt-4 text-lg font-medium">MSc Information Technology</p>
-          <p className="mt-1 text-base text-[var(--muted)]">
-            PhD applicant — Multi-Agent Systems for Human-Building Coordination, TU Delft
-          </p>
-          <p className="mt-4 text-sm">
-            Email:{" "}
-            <a href="mailto:chibueze@kowatek.com" target="_blank" rel="noopener">
-              chibueze@kowatek.com
-            </a>{" "}
-            <span aria-hidden="true">|</span> Location: Asaba, Delta State, Nigeria
-          </p>
-          <p className="mt-6 max-w-[760px] text-[1.05rem] leading-relaxed">
-            Application for the Human-Building Coordination (HBC) project: how building agents can learn from incomplete information, reason with occupants about competing objectives, and contribute traceable and explainable proposals to shared decisions on building management.
-          </p>
-        </header>
-
-        <main>
-          <section id="profile" className="border-b border-[var(--line)] py-9 sm:py-11">
-            <h2 className="serif text-[clamp(1.55rem,4vw,2rem)] font-normal leading-tight">1. Profile</h2>
-            <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-[190px_1fr]">
-              <div className="contents">
-                <dt className="font-semibold">Master&apos;s degree</dt>
-                <dd className="m-0">MSc Information Technology</dd>
-              </div>
-              <div className="contents">
-                <dt className="font-semibold">Discipline</dt>
-                <dd className="m-0">Information Technology</dd>
-              </div>
-              <div className="contents">
-                <dt className="font-semibold">University</dt>
-                <dd className="m-0">Federal University of Technology Owerri (FUTO), Nigeria — Senate-approved final CGPA 3.71 / 5.00</dd>
-              </div>
-              <div className="contents">
-                <dt className="font-semibold">Thesis title</dt>
-                <dd className="m-0">Blockchain for licensing services at the Nigerian Communications Commission — analysis and functionally tested prototype</dd>
-              </div>
-              <div className="contents">
-                <dt className="font-semibold">Earliest possible starting date</dt>
-                <dd className="m-0">[To confirm — e.g. March / April 2027, subject to visa and immigration]</dd>
-              </div>
-            </dl>
-          </section>
-
-          <section id="motivation" className="border-b border-[var(--line)] py-9 sm:py-11">
-            <h2 className="serif text-[clamp(1.55rem,4vw,2rem)] font-normal leading-tight">2. Motivation</h2>
-            <p className="mt-6 max-w-[760px] text-[1.05rem] leading-[1.8]">
-              I am applying because the HBC question is the operational version of my reliability question. In solar-battery operations, telemetry drops, a sensor reports a stale value, or daytime load leaves too little power to charge the battery. A tool that reports a single confident summary in that situation is worse than one that says: the evidence is thin here, do not act yet. Buildings raise the same problem with people in the loop. Thermal comfort, air quality, daylight, energy use, and occupancy pull in different directions, and an agent must propose a course of action that occupants can inspect, question, and reject. I want to work on agents that learn from incomplete information, keep an inspectable record of what a proposal rests on, and know when to proceed, ask for more evidence, or abstain. That is why the HBC focus on traceable and explainable proposals, physics-informed machine learning, graph neural networks, reinforcement learning, and a cognitive digital twin fits. I bring system design and testing, experience with messy operational data, and a test domain where a wrong automated decision has a cost. I want to train in multi-agent systems and building modelling inside a consortium that can validate ideas at ETH Zurich and in a living lab in Ticino.
-            </p>
-          </section>
-
-          <section id="technical-skills" className="border-b border-[var(--line)] py-9 sm:py-11">
-            <h2 className="serif text-[clamp(1.55rem,4vw,2rem)] font-normal leading-tight">3. Technical skills</h2>
-            <div className="mt-6">
-              <Table
-                headers={["Language, framework, or tool", "Past project", "Evidence"]}
-                rows={technicalSkills}
-                caption="Technical skills"
-              />
-            </div>
-            <p className="mt-5 text-sm text-[var(--muted)]">
-              Every table cell in this portfolio is 30 words or fewer, per the vacancy instructions. URLs do not count.
-            </p>
-          </section>
-
-          <section id="experience" className="border-b border-[var(--line)] py-9 sm:py-11">
-            <h2 className="serif text-[clamp(1.55rem,4vw,2rem)] font-normal leading-tight">4. Experience and fit</h2>
-            <div className="mt-6">
-              <Table
-                headers={["Requirement or research activity", "Experience and contribution", "Evidence"]}
-                rows={experience}
-                caption="Experience and fit"
-              />
-            </div>
-          </section>
-
-          <section id="selected-work" className="py-9 sm:py-11">
-            <h2 className="serif text-[clamp(1.55rem,4vw,2rem)] font-normal leading-tight">5. Selected work and code</h2>
-            <div className="mt-6">
-              <Table
-                headers={["Project or publication", "Individual contribution", "Link to work or code"]}
-                rows={selectedWork}
-                caption="Selected work and code"
-              />
-            </div>
-          </section>
-        </main>
-
-        <footer className="border-t-2 border-[var(--ink)] pt-5 text-sm text-[var(--muted)]">
-          Addressed to Dr. Ranjith Soman, TU Delft. HBC is a Dutch-Swiss collaboration funded by NWO and SNSF, with TU Delft, ETH Zurich, EPFL, Empa, and implementation partner BLANCO.
-        </footer>
-      </div>
-    </div>
-  );
-}
+<footer>HBC is a Dutch-Swiss collaboration funded by the Dutch Research Council (NWO) and the Swiss National Science Foundation (SNSF). Partners: TU Delft, ETH Zurich, EPFL, Empa, and implementation partner BLANCO.</footer>
+</body>
+</html>
